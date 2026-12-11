@@ -1,5 +1,18 @@
-*.log
-*.bak*.js
+# 공개하는 것만 허용: web/, README.md, LICENSE, index.html, 법령 갱신 도구 일부
+/*
+!/web/
+!/tools/
+!/README.md
+!/LICENSE
+!/index.html
+!/.gitignore
+/tools/*
+!/tools/refresh_snapshots.py
+!/tools/refresh_adm.py
+!/tools/admlist.js
+!/tools/extract-refs.js
+!/tools/unres2.js
+!/tools/unres3.js
+!/tools/card.js
+*.bak*
 __pycache__/
-tools/*.json
-tools/backup/
