@@ -1,0 +1,5 @@
+*.log
+*.bak*.js
+__pycache__/
+tools/*.json
+tools/backup/
