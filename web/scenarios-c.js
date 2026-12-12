@@ -610,6 +610,7 @@
         penalty: "", check: "시행규칙 제27조 원문 확인. 별표 3과 폐수배출시설 표의 시설별 규모 기준은 이번에 읽지 않음" },
       { id: "equip-03", phase: "permit", field: "통합허가", title: "통합허가 변경허가 대상인지 확인",
         when: function (p, h) {
+          if (p.q_ieps === "y" && p.x_eq_kind === "add" && (h.has("x_eq_type", "air") || h.has("x_eq_type", "ww"))) return ["apply", "배출시설을 새로 붙인다고 답했습니다. 배출시설이나 그 배출구를 새로 만들면 변경허가 대상일 수 있으니 '배출시설 신설·증설' 유형에서 먼저 확인합니다"];
           var q = ieOnly(p, h); if (q) return q;
           if (!h.u("x_eq_type") && !E(h, "air") && !E(h, "ww") && !E(h, "ctrl")) return ["na", "배출시설·방지시설이 아닙니다"];
           if (p.x_eq_kind === "same" || p.x_eq_kind === "down") return ["na", "변경허가 사유(배출량 증가, 새 오염물질 발생, 배출시설과 배출구 신설·추가)에 해당하지 않습니다"];
@@ -626,6 +627,7 @@
         check: "시행령 별표 2 원문 확인(개정 2025-10-01). 새 오염물질의 농도기준(부령)은 읽지 않음. 벌칙은 통합법 제38조·제40조 원문 확인(2026-12-06)" },
       { id: "equip-04", phase: "permit", field: "통합허가", title: "통합허가 변경신고",
         when: function (p, h) {
+          if (p.q_ieps === "y" && p.x_eq_kind === "add" && (h.has("x_eq_type", "air") || h.has("x_eq_type", "ww"))) return ["event", "배출시설을 새로 붙이는 경우는 변경허가인지 먼저 확인합니다. 변경허가 대상이 아닐 때 변경신고합니다"];
           var q = ieOnly(p, h); if (q) return q;
           if (h.u("x_eq_type")) return ["hold", "설비가 허가서의 배출시설등·방지시설 목록에 있는지 확인해야 합니다"];
           if (E(h, "ctrl")) return ["apply", "대기오염방지시설을 증설·교체·폐쇄하는 것은 변경 전 변경신고 사유입니다(별표 3 제1호나목2)). 수질오염방지시설은 일부 폐쇄하거나 처리방법·처리공정을 바꿀 때 해당합니다"];
