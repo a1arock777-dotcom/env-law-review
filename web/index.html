@@ -136,6 +136,8 @@ body.mode-c nav.tabs,body.mode-c main{display:none}
 .sclist .none{color:var(--muted);font-size:.9rem;margin:0}
 .scbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 16px;display:flex;flex-direction:column;gap:16px}
 .scbox .intro{margin:0;font-size:.93rem}
+.scbox .need{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:.9rem}
+.scbox .need ul{margin:6px 0 0;padding-left:18px}
 .scbox .ctx{margin:0;font-size:.86rem;color:var(--muted)}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:600}
 .phase h3{font-family:var(--font-display);font-size:1rem;margin:20px 0 8px;display:flex;gap:8px;align-items:baseline}
@@ -614,6 +616,7 @@ function renderScenario(){
   var ev=scEval(S);
   var box=el("div",{class:"scbox"});
   if(S.intro) box.appendChild(el("p",{class:"intro",text:S.intro}));
+  if(S.need) box.appendChild(el("div",{class:"need"},[el("strong",{text:"원 부서에서 먼저 받을 자료"}), el("ul",{},S.need.map(function(t){return el("li",{text:t});}))]));
   var ctx=el("p",{class:"ctx"}); ctx.appendChild(document.createTextNode("사업장 정보의 답도 함께 씁니다(통합허가 사업장: "+(state.p.q_ieps==="y"?"예":state.p.q_ieps==="n"?"아니오":"모름")+(state.example?", 지금은 예시 사업장의 답":"")+"). "));
   var go=el("button",{type:"button",class:"linkbtn",text:"사업장 정보 고치기"}); go.addEventListener("click",function(){ setMode("a"); showTab("q"); }); ctx.appendChild(go); box.appendChild(ctx);
   (S.questions||[]).forEach(function(q){
