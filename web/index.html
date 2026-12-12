@@ -127,6 +127,11 @@ nav.modes button{border:1.5px solid var(--line);background:transparent;border-ra
 nav.modes button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .cpane{max-width:820px;padding:16px 0 48px}
 .cpane[hidden]{display:none}
+.flow{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.flow summary{cursor:pointer;font-weight:700}
+.flow ol{list-style:none;margin:10px 0;padding:0}
+.flow li{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:0 0 10px}
+.flow .go{color:var(--muted);font-weight:600}
 body.mode-c nav.tabs,body.mode-c main{display:none}
 .lead{color:var(--muted);margin:0 0 12px;font-size:.95rem}
 .search input,.qtool input,.qtool select{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
@@ -239,6 +244,18 @@ body.mode-c nav.tabs,body.mode-c main{display:none}
 <section class="cpane" id="pane-c" hidden>
   <h2>변경 검토</h2>
   <p class="lead">시설이나 운영을 바꾸기 전에 무엇을 확인하고, 어떤 신고·허가를 언제까지 해야 하는지 순서대로 보여 줍니다. 하려는 일을 적거나 아래에서 고르세요.</p>
+  <details class="flow"><summary>처음이라면: 변경검토에서 무엇을 판단하나</summary>
+    <ol>
+      <li><strong>① 판단할 자료가 다 있나?</strong><br>설비·물질·양·위치·배출의 변경 전과 변경 후를 표로 채워 봅니다. 빈칸이 있으면 아니오입니다.<br><span class="go">아니오 → 원 부서에 자료를 받아 ①부터 다시</span></li>
+      <li><strong>② 달라지는 것이 있나?</strong><br>①의 표를 좌우로 비교합니다. 한 줄이라도 다르면 예입니다.<br><span class="go">아니오 → 해당 없음. 이유를 남기고 회신</span></li>
+      <li><strong>③ 법 대상 시설·물질인가? (지금 또는 변경한 뒤)</strong><br>설비 번호를 허가서 시설 목록에서 찾습니다(취소선이 그어진 시설은 삭제된 것). 물질은 MSDS 15번 항목(법적 규제 현황)을 봅니다. 변경 뒤 규모 기준을 새로 넘는지도 봅니다.<br><span class="go">아니오 → 해당 없음. 근거를 남기고 회신</span></li>
+      <li><strong>④ 법으로 막히는 조건이 있나?</strong><br>설치 제한 지역, 허가배출기준, 방지시설 처리용량, 방유제·이격거리를 확인합니다.<br><span class="go">예 → 불가 또는 설계 변경. 바꾼 뒤 ①부터 다시</span></li>
+      <li><strong>⑤ 변경허가 사유인가?</strong><br>늘어나는 양을 계산하고 새 오염물질을 확인해 법의 사유와 대조합니다.<br><span class="go">예 → 허가를 받은 뒤 착공하고 ⑦로</span></li>
+      <li><strong>⑥ 변경신고 사유인가?</strong><br>신고 사유와 대조한 뒤 면제 조건까지 확인합니다.<br><span class="go">예 → 사전·사후 기한을 확인해 신고하고 ⑦로  /  아니오 → 대장·도면에 기록하고 ⑦로</span></li>
+      <li><strong>⑦ 남은 보완 설비·검사·서류는 무엇인가?</strong><br>착공·가동 단계, 허가조건, 안전 담당 의견을 확인합니다.<br><span class="go">기한을 붙여 회신</span></li>
+    </ol>
+    <p>③~⑥은 대기·수질·폐기물·화학물질·위험물·산업안전·통합허가를 <strong>법마다 따로</strong> 확인합니다. 통합허가 사업장은 대기·수질 개별 절차 대신 통합허가 절차로 봅니다. 모르는 것은 "아니오"로 넘기지 말고 ①로 돌아갑니다.</p>
+  </details>
   <div class="search"><label for="scq" class="lead" style="display:block;margin-bottom:4px;font-weight:600;color:var(--ink)">무엇을 바꾸려고 합니까?</label><input type="search" id="scq" placeholder="예: 저장조 용량을 늘리려고 한다" autocomplete="off"></div>
   <div class="sclist" id="scList"></div>
   <div id="scRoot"></div>
