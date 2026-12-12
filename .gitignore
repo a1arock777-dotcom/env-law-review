@@ -14,5 +14,6 @@
 !/tools/unres2.js
 !/tools/unres3.js
 !/tools/card.js
+!/tools/build_haz.py
 *.bak*
 __pycache__/
