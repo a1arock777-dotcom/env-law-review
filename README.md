@@ -24,7 +24,7 @@
 | 바꾸고 싶은 것 | 고칠 파일 |
 |---|---|
 | 의무 규칙 문구·근거 | `web/rules-iep.js`(통합), `rules-air.js`, `rules-water.js`, `rules-waste.js`, `rules-chem.js` |
-| 변경 유형·질문·확인 단계 | `web/scenarios-a.js` ~ `scenarios-d.js` |
+| 변경 유형·질문·확인 단계 | `web/scenarios-a.js` ~ `scenarios-e.js` |
 | 화학물질 데이터 | `web/data-chem.js` |
 | 화면·디자인 | `web/index.html` |
 

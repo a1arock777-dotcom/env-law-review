@@ -1,6 +1,6 @@
 const path=require('path');const web=path.join(__dirname,'..','web');
 global.window={ENV_RULES:{}};global.document={};
-for(const f of ['rules-iep','rules-air','rules-water','rules-waste','rules-chem','data-chem','scenarios-a','scenarios-b','scenarios-c','scenarios-d']) require(path.join(web,f+'.js'));
+for(const f of ['rules-iep','rules-air','rules-water','rules-waste','rules-chem','data-chem','scenarios-a','scenarios-b','scenarios-c','scenarios-d','scenarios-e']) require(path.join(web,f+'.js'));
 const {refs}=require(path.join(web,'byl-resolver.js'));
 const rows=[];
 function walk(o,L){ if(!o||typeof o!=='object')return; if(Array.isArray(o)){o.forEach(x=>walk(x,L));return}

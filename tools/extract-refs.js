@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const web=path.join(__dirname,'..','web'), out=process.argv[2]||__dirname;
 global.window={ENV_RULES:{}};global.document={};
-for(const f of ['rules-iep','rules-air','rules-water','rules-waste','rules-chem','data-chem','scenarios-a','scenarios-b','scenarios-c','scenarios-d']) require(path.join(web,f+'.js'));
+for(const f of ['rules-iep','rules-air','rules-water','rules-waste','rules-chem','data-chem','scenarios-a','scenarios-b','scenarios-c','scenarios-d','scenarios-e']) require(path.join(web,f+'.js'));
 const {refs}=require(path.join(web,'byl-resolver.js'));
 const jo={},byl={};
 function add(m,l,j){ (m[l]=m[l]||new Set()).add(j) }
